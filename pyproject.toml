@@ -1,0 +1,19 @@
+[project]
+name = "agent-expert-system"
+version = "0.1.0"
+description = "智维 AI - 基于 LangChain 1.x + Chroma 的工业设备智能运维专家系统"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+exclude = ["data", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

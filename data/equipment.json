@@ -1,0 +1,174 @@
+{
+  "site": "华东一厂 · 公用工程站",
+  "updated_at": "2026-12-12T10:45:00+08:00",
+  "equipment": [
+    {
+      "id": "P-101",
+      "name": "1号循环冷却水泵",
+      "type": "单级双吸离心泵",
+      "location": "循环水泵房 A 区",
+      "status": "运行",
+      "rated": {
+        "flow_m3_h": 200,
+        "head_m": 45,
+        "power_kw": 45,
+        "speed_rpm": 1480
+      },
+      "sensors": {
+        "vibration_mm_s": 7.8,
+        "bearing_temp_c": 86.0,
+        "motor_winding_temp_c": 112.0,
+        "outlet_pressure_mpa": 0.62,
+        "flow_m3_h": 118.0,
+        "current_a": 42.0,
+        "seal_leak_drops_min": 12
+      },
+      "thresholds": {
+        "vibration_mm_s": { "warning": 4.5, "alarm": 7.1, "unit": "mm/s" },
+        "bearing_temp_c": { "warning": 80.0, "alarm": 85.0, "unit": "℃" },
+        "motor_winding_temp_c": { "warning": 120.0, "alarm": 130.0, "unit": "℃" },
+        "outlet_pressure_mpa": { "warning": 0.56, "alarm": 0.52, "unit": "MPa", "direction": "low" },
+        "flow_m3_h": { "warning": 120.0, "alarm": 80.0, "unit": "m³/h", "direction": "low" },
+        "current_a": { "warning": 45.0, "alarm": 49.5, "unit": "A" },
+        "seal_leak_drops_min": { "warning": 30, "alarm": 60, "unit": "滴/min" }
+      },
+      "last_maintenance": "2026-09-18",
+      "runtime_hours": 18342,
+      "maintenance_history": [
+        {
+          "date": "2026-09-18",
+          "work": "更换驱动端轴承 6312 C3，激光对中",
+          "result": "振动 2.4 mm/s，轴承温度 62 ℃"
+        },
+        {
+          "date": "2026-03-06",
+          "work": "机械密封更换、入口滤网清洗",
+          "result": "泄漏消失"
+        }
+      ]
+    },
+    {
+      "id": "C-201",
+      "name": "1号螺杆空压机",
+      "type": "喷油螺杆压缩机",
+      "location": "空压站 1 号机组",
+      "status": "运行",
+      "rated": {
+        "discharge_pressure_mpa": 0.75,
+        "flow_m3_min": 20.5,
+        "power_kw": 110,
+        "speed_rpm": 2980
+      },
+      "sensors": {
+        "discharge_temp_c": 108.0,
+        "oil_pressure_mpa": 0.31,
+        "oil_level_ratio": 0.5,
+        "vibration_mm_s": 3.2,
+        "current_a": 198.0,
+        "oil_filter_dp_mpa": 0.06,
+        "separator_dp_mpa": 0.08,
+        "ambient_temp_c": 38.0
+      },
+      "thresholds": {
+        "discharge_temp_c": { "warning": 95.0, "alarm": 105.0, "unit": "℃" },
+        "oil_pressure_mpa": { "warning": 0.25, "alarm": 0.2, "unit": "MPa", "direction": "low" },
+        "oil_level_ratio": { "warning": 0.33, "alarm": 0.25, "unit": "比例", "direction": "low" },
+        "vibration_mm_s": { "warning": 3.5, "alarm": 5.0, "unit": "mm/s" },
+        "current_a": { "warning": 210.0, "alarm": 220.0, "unit": "A" },
+        "oil_filter_dp_mpa": { "warning": 0.1, "alarm": 0.12, "unit": "MPa" },
+        "separator_dp_mpa": { "warning": 0.1, "alarm": 0.12, "unit": "MPa" },
+        "ambient_temp_c": { "warning": 40.0, "alarm": 45.0, "unit": "℃" }
+      },
+      "last_maintenance": "2026-10-02",
+      "runtime_hours": 22140,
+      "maintenance_history": [
+        {
+          "date": "2026-10-02",
+          "work": "更换空滤、油滤，补充合成油",
+          "result": "排气温度 91 ℃"
+        },
+        {
+          "date": "2026-07-02",
+          "work": "后冷却器化学清洗",
+          "result": "排气温度恢复至 88 ℃"
+        }
+      ]
+    },
+    {
+      "id": "F-301",
+      "name": "1号锅炉引风机",
+      "type": "离心引风机",
+      "location": "锅炉房 0 m 风机区",
+      "status": "运行",
+      "rated": {
+        "flow_m3_h": 85000,
+        "pressure_pa": 4200,
+        "power_kw": 160,
+        "speed_rpm": 980
+      },
+      "sensors": {
+        "vibration_mm_s": 6.4,
+        "bearing_temp_c": 68.0,
+        "motor_winding_temp_c": 98.0,
+        "current_a": 196.0,
+        "inlet_pressure_pa": -3800,
+        "outlet_pressure_pa": 3600
+      },
+      "thresholds": {
+        "vibration_mm_s": { "warning": 4.5, "alarm": 7.1, "unit": "mm/s" },
+        "bearing_temp_c": { "warning": 75.0, "alarm": 85.0, "unit": "℃" },
+        "motor_winding_temp_c": { "warning": 120.0, "alarm": 130.0, "unit": "℃" },
+        "current_a": { "warning": 208.0, "alarm": 220.0, "unit": "A" }
+      },
+      "last_maintenance": "2026-06-20",
+      "runtime_hours": 26480,
+      "maintenance_history": [
+        {
+          "date": "2026-06-20",
+          "work": "叶轮清灰、动平衡、地脚螺栓紧固",
+          "result": "振动 2.9 mm/s"
+        }
+      ]
+    },
+    {
+      "id": "P-102",
+      "name": "2号工艺给水泵",
+      "type": "卧式端吸离心泵",
+      "location": "给水泵房 B 区",
+      "status": "运行",
+      "rated": {
+        "flow_m3_h": 120,
+        "head_m": 60,
+        "power_kw": 37,
+        "speed_rpm": 2960
+      },
+      "sensors": {
+        "vibration_mm_s": 2.1,
+        "bearing_temp_c": 61.0,
+        "motor_winding_temp_c": 88.0,
+        "outlet_pressure_mpa": 0.78,
+        "flow_m3_h": 108.0,
+        "current_a": 58.0,
+        "seal_leak_drops_min": 2
+      },
+      "thresholds": {
+        "vibration_mm_s": { "warning": 4.5, "alarm": 7.1, "unit": "mm/s" },
+        "bearing_temp_c": { "warning": 80.0, "alarm": 85.0, "unit": "℃" },
+        "motor_winding_temp_c": { "warning": 120.0, "alarm": 130.0, "unit": "℃" },
+        "outlet_pressure_mpa": { "warning": 0.7, "alarm": 0.65, "unit": "MPa", "direction": "low" },
+        "flow_m3_h": { "warning": 72.0, "alarm": 48.0, "unit": "m³/h", "direction": "low" },
+        "current_a": { "warning": 62.0, "alarm": 68.0, "unit": "A" },
+        "seal_leak_drops_min": { "warning": 30, "alarm": 60, "unit": "滴/min" }
+      },
+      "last_maintenance": "2026-11-08",
+      "runtime_hours": 9760,
+      "maintenance_history": [
+        {
+          "date": "2026-11-08",
+          "work": "例行巡检，轴承补脂",
+          "result": "各项参数正常"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# ============================================================
+#  智维 AI · 工业设备智能运维专家
+#  建议 Python 3.11 / 3.12 / 3.13
+#  说明：LangChain 1.x 的 API 与 0.x 不兼容，请勿降到 0.x
+# ============================================================
+
+# --- LangChain / LangGraph ---
+langchain==1.6.0
+langchain-openai>=1.0.0,<2.0.0
+langchain-chroma==1.2.0
+langchain-text-splitters>=1.0.0,<2.0.0
+langgraph==1.3.3
+langgraph-checkpoint-sqlite>=2.0.0
+
+# --- Vector store ---
+chromadb>=1.0.0,<2.0.0
+
+# --- API / settings ---
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.32.0,<1.0.0
+pydantic>=2.10.0,<3.0.0
+pydantic-settings>=2.7.0,<3.0.0
+python-dotenv>=1.0.0,<2.0.0

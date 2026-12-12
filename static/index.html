@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="智维 AI：基于 LangChain、Chroma RAG 与 Human-in-the-Loop 的工业设备智能运维专家系统" />
+  <title>智维 AI · 工业设备智能运维专家</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="logo-mark">智</div>
+        <div>
+          <h1>智维 AI</h1>
+          <p>工业设备智能运维专家</p>
+        </div>
+      </div>
+
+      <button class="new-chat" id="newChat">＋ 新建诊断会话</button>
+
+      <div class="sidebar-scroll">
+        <section class="panel">
+          <div class="panel-head">
+            <span>现场设备</span>
+            <span class="count-badge" id="equipmentCount">--</span>
+          </div>
+          <div class="equipment-list" id="equipmentList">
+            <div class="equipment-card">
+              <div class="eq-top"><span class="level-dot"></span><span class="eq-id">加载中…</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <span>RAG 知识库</span>
+            <button class="icon-btn" id="uploadBtn" type="button">上传文档</button>
+          </div>
+          <div class="kb-stats">
+            <div class="kb-stat">
+              <div class="value" id="kbChunks">--</div>
+              <div class="label">向量分块</div>
+            </div>
+            <div class="kb-stat">
+              <div class="value" id="kbDocs">--</div>
+              <div class="label">知识文档</div>
+            </div>
+          </div>
+          <div class="kb-bar"><span id="kbBar"></span></div>
+          <div class="kb-source" id="kbSources">Chroma 持久化向量库</div>
+        </section>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="status-line">
+          <span class="dot" id="llmDot"></span>
+          <span id="llmStatus">正在检查模型配置…</span>
+        </div>
+        <div class="model-name" id="modelName">—</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单">☰</button>
+        <div>
+          <h2>设备诊断工作台</h2>
+          <p id="threadLabel">session · --</p>
+        </div>
+        <div class="top-actions">
+          <span class="chip" id="kbChip">RAG 就绪</span>
+          <a class="chip ghost" href="/docs" target="_blank" rel="noreferrer">API 文档</a>
+        </div>
+      </header>
+
+      <section class="chat" id="chat">
+        <div class="welcome" id="welcome">
+          <div class="welcome-badge">● Agent 在线 · 遥测 + 知识库 + 工单审批</div>
+          <h2>让设备异常，<span>有据可查</span>。</h2>
+          <p>
+            我是智维，一名工业设备运维专家。告诉我设备编号和异常现象，我会读取实时遥测、
+            检索检修手册与历史案例，给出带证据链的风险分级和处置建议；高风险工单会暂停等待你审批。
+          </p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="P-101 振动 7.8 mm/s、轴承温度 86℃，请诊断原因并给出处置建议。">
+              <span class="tag">PUMP · P-101</span>
+              <strong>冷却水泵振动与轴承高温</strong>
+              <span>结合振动特征、对中与轴承失效机理分析</span>
+            </button>
+            <button class="suggestion" data-prompt="C-201 空压机排气温度 108℃，油压 0.31 MPa，冷却水回水温度偏低，可能是什么原因？">
+              <span class="tag">COMPRESSOR · C-201</span>
+              <strong>空压机排气温度报警</strong>
+              <span>排查冷却器结垢、油路与温控阀</span>
+            </button>
+            <button class="suggestion" data-prompt="请为 P-101 创建一张 P1 检修工单，安排立即停机检查对中和轴承。">
+              <span class="tag">WORK ORDER · HITL</span>
+              <strong>创建高风险检修工单</strong>
+              <span>演示 Human-in-the-Loop 人工审批流程</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="composer-wrap">
+        <form class="composer" id="composer">
+          <textarea
+            id="input"
+            rows="1"
+            placeholder="描述设备异常，例如：P-101 振动 7.8 mm/s、轴承温度 86℃，请给出诊断和处置建议…"
+            aria-label="输入设备异常描述"
+          ></textarea>
+          <button class="send-btn" id="sendBtn" type="submit">发送 ↵</button>
+        </form>
+        <p class="composer-hint">Enter 发送 · Shift + Enter 换行 · 高风险工单会暂停等待人工审批</p>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+    <div class="modal-card">
+      <h3 id="uploadTitle">向知识库追加文档</h3>
+      <p>内容会切分、向量化并写入 Chroma，立即参与后续检索。</p>
+      <div class="field">
+        <label for="uploadDocTitle">文档标题</label>
+        <input id="uploadDocTitle" placeholder="例如：P-103 新泵调试记录" maxlength="160" />
+      </div>
+      <div class="field">
+        <label for="uploadDocSource">来源文件名（可选）</label>
+        <input id="uploadDocSource" placeholder="例如：P-103_调试记录.md" maxlength="160" />
+      </div>
+      <div class="field">
+        <label for="uploadDocContent">正文（支持 Markdown）</label>
+        <textarea id="uploadDocContent" placeholder="粘贴故障现象、检查过程、处理措施与复测数据…"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" id="uploadCancel" type="button">取消</button>
+        <button class="btn primary" id="uploadSubmit" type="button">写入知识库</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

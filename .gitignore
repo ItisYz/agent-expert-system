@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# 环境变量与密钥
+.env
+.env.*
+!.env.example
+
+# 运行时数据（知识库原始 md 请保留）
+data/chroma/
+data/checkpoints.sqlite3
+data/checkpoints.sqlite3-*
+data/tickets.jsonl
+data/*.log
+
+# 操作系统 / 编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

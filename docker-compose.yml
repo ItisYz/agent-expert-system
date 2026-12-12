@@ -1,0 +1,19 @@
+services:
+  expert:
+    build: .
+    container_name: agent-expert-system
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8000
+      CHROMA_DIR: /app/data/chroma
+      CHECKPOINT_DB: /app/data/checkpoints.sqlite3
+      TICKET_FILE: /app/data/tickets.jsonl
+      ANONYMIZED_TELEMETRY: "False"
+    volumes:
+      - ./data:/app/data
+      - ./static:/app/static
+    restart: unless-stopped
